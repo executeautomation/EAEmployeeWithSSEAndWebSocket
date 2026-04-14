@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Pulse</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h1>Employee Pulse</h1>
+            <p>Live employee board — pick your transport below.</p>
+          </div>
+          <div class="header-right">
+            <div class="transport-toggle" role="group" aria-label="Transport">
+              <button id="btnSse" class="toggle active" type="button">SSE</button>
+              <button id="btnWs" class="toggle" type="button">WebSocket</button>
+            </div>
+            <span id="connectionState" class="badge">Connecting...</span>
+          </div>
+        </div>
+
+        <form id="employeeForm" class="form">
+          <input id="name" name="name" type="text" placeholder="Employee name" required />
+          <input id="role" name="role" type="text" placeholder="Role" required />
+          <select id="status" name="status">
+            <option value="Working">Working</option>
+            <option value="Away">Away</option>
+            <option value="Offline">Offline</option>
+          </select>
+          <button type="submit">Add employee</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Employees</h2>
+          <span id="employeeCount" class="muted">0 people</span>
+        </div>
+        <div id="employees" class="employee-list"></div>
+      </section>
+    </main>
+
+    <template id="employeeTemplate">
+      <article class="employee-card">
+        <div>
+          <h3 class="employee-name"></h3>
+          <p class="employee-role"></p>
+        </div>
+        <div class="actions">
+          <span class="employee-status"></span>
+          <div class="button-row">
+            <button data-status="Working" type="button">Working</button>
+            <button data-status="Away" type="button">Away</button>
+            <button data-status="Offline" type="button">Offline</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
