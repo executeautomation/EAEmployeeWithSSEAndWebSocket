@@ -1,0 +1,52 @@
+[
+  {
+    "id": "TC001",
+    "title": "create_employee_with_valid_data",
+    "description": "Test POST /api/employees with valid name, role, and optional status to ensure employee is created successfully with 201 response and correct employee data returned."
+  },
+  {
+    "id": "TC002",
+    "title": "create_employee_missing_required_fields",
+    "description": "Test POST /api/employees with missing required fields (e.g., missing name) to verify the API returns 400 with an appropriate error message."
+  },
+  {
+    "id": "TC003",
+    "title": "update_employee_status_valid",
+    "description": "Test PATCH /api/employees/:id with a valid existing employee ID and valid status update to ensure the employee is updated and 200 response is returned with updated employee data."
+  },
+  {
+    "id": "TC004",
+    "title": "update_employee_status_invalid_value",
+    "description": "Test PATCH /api/employees/:id with an invalid status value to verify the API returns 400 with an error describing the invalid status."
+  },
+  {
+    "id": "TC005",
+    "title": "update_employee_nonexistent_id",
+    "description": "Test PATCH /api/employees/:id with a non-existent employee ID to ensure the API returns 404 with an error indicating employee not found."
+  },
+  {
+    "id": "TC006",
+    "title": "get_application_state_success",
+    "description": "Test GET /api/state to verify it returns 200 with a JSON snapshot including employees, active connections, connection count, and connection history."
+  },
+  {
+    "id": "TC007",
+    "title": "get_application_state_server_error",
+    "description": "Simulate a server-side error on GET /api/state to verify the API returns 500 with an appropriate error message."
+  },
+  {
+    "id": "TC008",
+    "title": "sse_stream_connection_and_events",
+    "description": "Test GET /api/events with clientName query to verify SSE connection sends connection-state and snapshot events immediately and broadcasts employee-updated events on employee changes."
+  },
+  {
+    "id": "TC009",
+    "title": "websocket_connection_and_events",
+    "description": "Test WebSocket connection to /ws with clientName query to verify connection-state and snapshot messages are sent on connect and employee-updated messages are broadcast on employee changes."
+  },
+  {
+    "id": "TC010",
+    "title": "serve_static_frontend",
+    "description": "Test GET / to verify the Employee Pulse SPA HTML is served with 200 response and that related static assets (app.js, styles.css) are accessible and load correctly."
+  }
+]

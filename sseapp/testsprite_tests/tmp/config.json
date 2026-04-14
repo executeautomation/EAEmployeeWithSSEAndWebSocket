@@ -1,0 +1,19 @@
+{
+  "status": "commited",
+  "type": "backend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "backendAuthType": "public",
+  "executionArgs": {
+    "projectName": "EAEmployeeWithSSEAndWebSocket",
+    "projectPath": "/Users/karthikkk/tryout/GitHub/EAEmployeeWithSSEAndWebSocket/sseapp",
+    "testIds": [],
+    "additionalInstruction": "Test SSE streaming, WebSocket real-time messaging, REST API CRUD for employees, and the static frontend SPA. The server is already started on port 3000 with node index.js.",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-ygUdlSzGY5vRweyGXIbvIM7j5EeSx5AaPXAxQ-PkxoETEqwSeORcJ8Xa0-Lt72ITdW19XOOnSA2N6FAJhd-F-xBDdOsDNPgvK7x8t5bZv6Ry_9LrZtHYV5iuKAq1aNctp2E"
+    }
+  },
+  "serverPort": 56744,
+  "proxy": "http://82c3d102-a709-4f66-9554-5b84c4e9fc4f:tezaplJZVhwjc660VoXr0B79HlO1tRzJ@tun.testsprite.com:8080"
+}

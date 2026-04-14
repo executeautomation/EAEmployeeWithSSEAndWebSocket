@@ -1,0 +1,142 @@
+version: "2"
+type: backend
+tech_stack:
+  - language: JavaScript (Node.js)
+  - framework: Express 5
+  - realtime: WebSocket (ws library), Server-Sent Events (SSE)
+  - other: http (Node built-in), path (Node built-in)
+features:
+  - name: Employee Management API
+    description: CRUD REST operations for employee resources with real-time broadcast via SSE and WebSocket
+    files:
+      - src/createEmployeeApp.js
+    endpoints:
+      - method: GET
+        path: /api/employees
+        description: List all employees
+        auth_required: false
+        response_schema:
+          "200":
+            employees: Employee[]
+      - method: POST
+        path: /api/employees
+        description: Create a new employee; broadcasts employee-updated to all SSE and WS clients
+        auth_required: false
+        request_schema:
+          body:
+            name: string (required)
+            role: string (required)
+            status: string (optional, one of Working|Away|Offline, defaults to Working)
+        response_schema:
+          "201":
+            employee: Employee
+          "400":
+            error: string
+      - method: PATCH
+        path: /api/employees/:id
+        description: Partially update an employee's name, role, or status; broadcasts employee-updated
+        auth_required: false
+        request_schema:
+          body:
+            name: string (optional)
+            role: string (optional)
+            status: string (optional, one of Working|Away|Offline)
+        response_schema:
+          "200":
+            employee: Employee
+          "400":
+            error: string
+          "404":
+            error: string
+    depends_on: []
+
+  - name: Application State API
+    description: Returns a snapshot of current employees, active SSE/WS connections, and connection history
+    files:
+      - src/createEmployeeApp.js
+    endpoints:
+      - method: GET
+        path: /api/state
+        description: Get full application state including employees, active connections, and connection history (last 20 events)
+        auth_required: false
+        response_schema:
+          "200":
+            employees: Employee[]
+            connections: Connection[]
+            connectionCount: number
+            connectionHistory: ConnectionEvent[]
+    depends_on: []
+
+  - name: Server-Sent Events (SSE) Stream
+    description: Long-lived SSE connection that pushes real-time events to clients
+    files:
+      - src/createEmployeeApp.js
+    endpoints:
+      - method: GET
+        path: /api/events
+        description: SSE stream; immediately sends connection-state and snapshot events on connect, then employee-updated on any change
+        auth_required: false
+        request_schema:
+          query:
+            clientName: string (optional, labels the connection)
+        response_schema:
+          "200":
+            content_type: text/event-stream
+            events:
+              connection-state: "{clientId, label, state, transport}"
+              snapshot: "{employees[], connections[], connectionCount, connectionHistory[]}"
+              employee-updated: Employee
+    depends_on:
+      - Employee Management API
+
+  - name: WebSocket Real-Time Channel
+    description: WebSocket endpoint attached to the same HTTP server; mirrors SSE event semantics
+    files:
+      - src/createEmployeeApp.js
+    endpoints:
+      - method: WS
+        path: /ws
+        description: WebSocket connection; immediately sends connection-state and snapshot messages on connect, then employee-updated on any change
+        auth_required: false
+        request_schema:
+          query:
+            clientName: string (optional, labels the connection)
+        response_schema:
+          messages:
+            connection-state: "{clientId, label, state, transport}"
+            snapshot: "{employees[], connections[], connectionCount, connectionHistory[]}"
+            employee-updated: Employee
+    depends_on:
+      - Employee Management API
+
+  - name: Static Frontend
+    description: Browser UI served as static files; lets users add employees and toggle between SSE and WebSocket transports
+    files:
+      - public/index.html
+      - public/app.js
+      - public/styles.css
+    endpoints:
+      - method: GET
+        path: /
+        description: Serve the Employee Pulse SPA
+        auth_required: false
+        response_schema:
+          "200": HTML
+    depends_on:
+      - Employee Management API
+      - Server-Sent Events (SSE) Stream
+      - WebSocket Real-Time Channel
+
+known_limitations:
+  - issue: No authentication or authorization on any endpoint
+    location: src/createEmployeeApp.js
+    impact: Any client can create, update, or read all employee data
+  - issue: In-memory state only; all data is lost on server restart
+    location: src/createEmployeeApp.js
+    impact: No persistence across restarts
+  - issue: No DELETE endpoint for employees
+    location: src/createEmployeeApp.js
+    impact: Employees can only be added or updated, never removed
+  - issue: SSE and WebSocket clients are not validated for malicious clientName input (only trimmed)
+    location: src/createEmployeeApp.js
+    impact: Potential for misleading labels in connection history

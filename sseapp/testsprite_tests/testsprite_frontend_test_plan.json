@@ -1,0 +1,479 @@
+[
+  {
+    "id": "TC001",
+    "title": "WebSocket client receives initial connection-state and snapshot on connect",
+    "description": "Verifies that a WebSocket client can connect with a clientName and receives connection-state followed by a snapshot message.",
+    "category": "WebSocket Real-Time Channel",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open a WebSocket connection to /ws with clientName set to \"Bob\""
+      },
+      {
+        "type": "action",
+        "description": "Wait for the first message on the WebSocket connection"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the next message on the WebSocket connection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the received messages include a connection-state message and a snapshot message"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "SSE connect receives connection-state then snapshot",
+    "description": "User connects to the SSE stream and immediately receives connection-state followed by a snapshot event.",
+    "category": "Server-Sent Events (SSE) Stream",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/events with a clientName query value"
+      },
+      {
+        "type": "action",
+        "description": "Start an SSE connection to the events stream"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stream emits a connection-state event"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stream emits a snapshot event after connection-state"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Open status board and see initial employees load",
+    "description": "Verifies that a user can open the SPA at / and the status board loads its initial employee list from the server.",
+    "category": "Static Frontend",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the application to finish loading"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employee status board is displayed with an employee list area"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "SSE receives employee-updated after creating an employee",
+    "description": "User connected to SSE receives an employee-updated event when an employee is created via the API.",
+    "category": "Server-Sent Events (SSE) Stream",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/events with a clientName query value"
+      },
+      {
+        "type": "action",
+        "description": "Start an SSE connection to the events stream"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /api/employees in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to create a new employee with a valid name and role"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the SSE stream emits an employee-updated event"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Switch transport to WebSocket and continue receiving live updates",
+    "description": "Verifies that switching the SPA transport to WebSocket keeps the board live and updates are still reflected after creating an employee.",
+    "category": "Static Frontend",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the application to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Select WebSocket as the realtime transport"
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee name with \"Wes Socket\""
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee role with \"Engineer\""
+      },
+      {
+        "type": "action",
+        "description": "Submit the add-employee form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a new employee entry for \"Wes Socket\" appears in the board"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "WebSocket client receives broadcast when an employee is created",
+    "description": "Verifies that after a WebSocket client is connected, creating an employee results in an employee-updated message being received by that client.",
+    "category": "WebSocket Real-Time Channel",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open a WebSocket connection to /ws with clientName set to \"Bob\""
+      },
+      {
+        "type": "action",
+        "description": "Wait for the snapshot message on the WebSocket connection"
+      },
+      {
+        "type": "action",
+        "description": "Send an HTTP POST request to /api/employees with JSON body {\"name\":\"Lee\",\"role\":\"QA\"} and content-type application/json"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the next message on the WebSocket connection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an employee-updated message is received for the newly created employee"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Create employee and see it listed",
+    "description": "User creates a new employee with required fields and sees it included in the employees list.",
+    "category": "Employee Management API",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/employees in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to create a new employee with a valid name, role, and status"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the response indicates the employee was created and includes an employee object with an id and updatedAt"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to list all employees"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employees list includes the newly created employee"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Add a new employee from the UI and see it appear on the board",
+    "description": "Verifies that a user can add an employee via the SPA and the new employee appears in the board after submission.",
+    "category": "Static Frontend",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the application to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee name with \"Lee QA\""
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee role with \"QA\""
+      },
+      {
+        "type": "action",
+        "description": "Submit the add-employee form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a new employee entry for \"Lee QA\" appears in the board"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Partially update employee status and see it reflected in list",
+    "description": "User updates an existing employee status and then sees the updated status reflected when listing employees.",
+    "category": "Employee Management API",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/employees in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to create a new employee with a valid name and role"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to partially update that employee by setting status to a different valid value"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to list all employees"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employees list shows the employee with the updated status"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Update an employee status from the UI and see the board reflect the change",
+    "description": "Verifies that a user can change an employee’s status in the SPA and the board reflects the updated status for that employee.",
+    "category": "Static Frontend",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the application to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee name with \"Pat Status\""
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee role with \"Support\""
+      },
+      {
+        "type": "action",
+        "description": "Submit the add-employee form"
+      },
+      {
+        "type": "action",
+        "description": "Change the status for employee \"Pat Status\" to a different available status"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify employee \"Pat Status\" is shown with the newly selected status"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Update employee changes updatedAt",
+    "description": "User partially updates an employee and receives a response with a newer updatedAt value than at creation.",
+    "category": "Employee Management API",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/employees in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to create a new employee with a valid name and role"
+      },
+      {
+        "type": "action",
+        "description": "Record the updatedAt value from the create response"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to partially update that employee by changing the role"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated employee response has an updatedAt value that is later than the previously recorded value"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC012",
+    "title": "SSE reconnect receives fresh connection-state and snapshot",
+    "description": "User reconnects to the SSE stream after a disconnect and receives a new connection-state and snapshot before further updates.",
+    "category": "Server-Sent Events (SSE) Stream",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/events with a clientName query value"
+      },
+      {
+        "type": "action",
+        "description": "Start an SSE connection to the events stream"
+      },
+      {
+        "type": "action",
+        "description": "Stop the SSE connection"
+      },
+      {
+        "type": "action",
+        "description": "Start a new SSE connection to the events stream using the same clientName"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stream emits a connection-state event for the new connection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stream emits a snapshot event after reconnect"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC013",
+    "title": "Get application state snapshot",
+    "description": "User retrieves a state snapshot and sees employees, connections, connectionCount, and connectionHistory present.",
+    "category": "Application State API",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/state in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to retrieve the application state snapshot"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the response includes employees, connections, connectionCount, and connectionHistory fields"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC014",
+    "title": "Reject employee creation missing required fields",
+    "description": "User cannot create an employee when required fields are missing and sees a validation error response.",
+    "category": "Employee Management API",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/employees in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to create a new employee with role provided but missing name"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the response indicates a validation error for missing required fields"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC015",
+    "title": "Invalid add employee input is blocked in the UI",
+    "description": "Verifies that the SPA prevents submitting a new employee when required fields are missing and shows a validation indication.",
+    "category": "Static Frontend",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the application to finish loading"
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee name with \"\""
+      },
+      {
+        "type": "action",
+        "description": "Fill Employee role with \"\""
+      },
+      {
+        "type": "action",
+        "description": "Submit the add-employee form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a form validation error is visible and no new employee is added to the board"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC016",
+    "title": "Reject status update with invalid status value",
+    "description": "User cannot set an employee status to an invalid value and receives a validation error response.",
+    "category": "Employee Management API",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/employees in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to create a new employee with a valid name and role"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to partially update that employee with an invalid status value"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the response indicates a validation error for an invalid status value"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC017",
+    "title": "Reject update for unknown employee id",
+    "description": "User cannot update a non-existent employee and receives a not-found error response.",
+    "category": "Employee Management API",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /api/employees/unknown-id in an API client UI page"
+      },
+      {
+        "type": "action",
+        "description": "Submit a request to partially update status to a valid value"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the response indicates the employee was not found"
+      }
+    ],
+    "priority": "Low"
+  }
+]
